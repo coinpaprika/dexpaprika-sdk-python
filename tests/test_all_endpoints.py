@@ -10,6 +10,7 @@ import requests
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '.')))
 
 from dexpaprika_sdk import DexPaprikaClient
+from dexpaprika_sdk.exceptions import ApiHTTPError
 
 # Every test in this module talks to the real api.dexpaprika.com. That is the
 # point of the file: it is a smoke test of the live endpoint surface, and mocking
@@ -477,24 +478,30 @@ def test_tokens_filter_price_change_24h(client, test_data):
         for t in baseline.results
     )
 
-def test_tokens_filter_ignores_short_window_bounds(client, test_data):
-    """The short bounds are not offered on tokens because the API drops them.
+def test_tokens_filter_rejects_short_window_bounds(client, test_data):
+    """tokens/search has no 6h, 1h or 5m price-change bound, and says so.
 
-    tokens.filter() raises TypeError rather than sending a 6h bound. Sending one
-    by hand shows why the SDK refuses: HTTP 200, and the bound missing from the
-    `query` echo, which lists only what the endpoint recognised. Off the wire the
-    rows come back identical to the unfiltered call. A silently ignored bound is
-    worse than an error.
+    tokens.filter() raises TypeError rather than sending a 6h bound. Until
+    23 Nov 2026 the API took one with a 200 and dropped it, so a hand-built
+    request came back unfiltered. Since then it answers 400 with
+    error "unknown_param" and names the parameter. This pins that refusal:
+    if the API ever went back to dropping the bound in silence, the SDK's
+    TypeError would be the only thing standing between a caller and an
+    unfiltered page, and this test would say so.
     """
     network = test_data["ethereum_network"]
     with pytest.raises(TypeError):
         client.tokens.filter(network, price_change_percentage_6h_min=20)
 
-    raw = client.get(
-        f"/networks/{network}/tokens/search",
-        params={"limit": 6, "price_change_percentage_6h_min": 20},
-    )
-    assert "price_change_percentage_6h_min" not in raw.get("query", {})
+    with pytest.raises(ApiHTTPError) as excinfo:
+        client.get(
+            f"/networks/{network}/tokens/search",
+            params={"limit": 6, "price_change_percentage_6h_min": 20},
+        )
+    err = excinfo.value
+    assert err.response.status_code == 400
+    assert err.error_code == "unknown_param"
+    assert err.param == "price_change_percentage_6h_min"
 
 # Top Tokens API tests
 def test_tokens_get_top(client, test_data):
