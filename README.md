@@ -735,6 +735,16 @@ pytest --cov=dexpaprika_sdk tests/
 - [Discord Community](https://discord.gg/DhJge5TUGM) - Get support and connect with other developers
 - [PyPI Package](https://pypi.org/project/dexpaprika-sdk/) - Python package details
 
+## More from CoinPaprika and DexPaprika
+
+- MCP servers for AI assistants: [dexpaprika-mcp](https://github.com/coinpaprika/dexpaprika-mcp) for DEX data across 35 chains, [coinpaprika-mcp](https://github.com/coinpaprika/coinpaprika-mcp) for market data on 12,000+ coins
+- Command line: [dexpaprika-cli](https://github.com/coinpaprika/dexpaprika-cli), [coinpaprika-cli](https://github.com/coinpaprika/coinpaprika-cli)
+- DexPaprika SDKs: Python, [TypeScript](https://github.com/coinpaprika/dexpaprika-sdk-ts), [Go](https://github.com/coinpaprika/dexpaprika-sdk-go), [PHP](https://github.com/coinpaprika/dexpaprika-sdk-php), [Rust](https://github.com/coinpaprika/dexpaprika-sdk-rust)
+- CoinPaprika clients: [Node.js](https://github.com/coinpaprika/coinpaprika-api-nodejs-client), [Python](https://github.com/coinpaprika/coinpaprika-api-python-client), [Go](https://github.com/coinpaprika/coinpaprika-api-go-client), [Swift](https://github.com/coinpaprika/coinpaprika-api-swift-client), [Kotlin](https://github.com/coinpaprika/coinpaprika-api-kotlin-client), [PHP](https://github.com/coinpaprika/coinpaprika-api-php-client)
+- [Claude Code skills](https://github.com/coinpaprika/skills) for both APIs
+
+If this project saves you time, a star on GitHub helps other developers find it.
+
 ## License
 
 MIT License 
