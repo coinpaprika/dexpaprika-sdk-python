@@ -57,7 +57,7 @@ class PoolsAPI(BaseAPI):
             ValueError: If any parameter is invalid
 
         Without an API key you get the first page; paging with cursor needs a
-        key (a free key pages without limit).
+        key (a free key reads 5 pages per search).
 
         Migration Examples:
             # Before (deprecated):
@@ -113,7 +113,7 @@ class PoolsAPI(BaseAPI):
             ValueError: If any parameter is invalid
 
         Without an API key you get the first page; paging with cursor needs a
-        key (a free key pages without limit).
+        key (a free key reads 5 pages per search).
         """
         # Validate parameters
         self._validate_required("network_id", network_id)
@@ -178,7 +178,7 @@ class PoolsAPI(BaseAPI):
             ValueError: If any parameter is invalid
 
         Without an API key you get the first page; paging with cursor needs a
-        key (a free key pages without limit).
+        key (a free key reads 5 pages per search).
         """
         # Validate parameters
         self._validate_required("network_id", network_id)
@@ -413,7 +413,7 @@ class PoolsAPI(BaseAPI):
             ValueError: If any parameter is invalid
 
         Without an API key you get the first page; paging with cursor needs a
-        key (a free key pages without limit).
+        key (a free key reads 5 pages per search).
         """
         self._validate_required("network_id", network_id)
         self._validate_range("page", page, min_val=1)

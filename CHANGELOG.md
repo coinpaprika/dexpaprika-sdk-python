@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.6] - 2026-12-16
+
+### Changed
+- Documentation only: the README and docstrings state the new page limit. Since
+  16 December 2026 a free key reads the first 5 pages of a pool or token search,
+  and page 6 answers `403` with `plan_required`, `required_tier` `dev`. Dev, Pro
+  and Enterprise read every page; without a key you get the first page. The SDK
+  raises it as `ApiHTTPError`, with `error_code`, `required_tier` and `param`
+  set.
+- A cursor now works for one hour and only with the parameters that issued it.
+  Keep the filters, the sort and `limit` the same from page to page, or the API
+  answers `400` `invalid cursor`.
+
 ## [0.14.5] - 2026-12-04
 
 ### Changed
