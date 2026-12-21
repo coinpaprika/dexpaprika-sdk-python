@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- A retry after a `429` never starts before the `Retry-After` the server sent.
+  Jitter of ±10% was applied to that figure too, so about half of the retries
+  went out early and could meet the same `429` again. It now only adds time.
+
 ## [0.14.6] - 2026-12-16
 
 ### Changed
