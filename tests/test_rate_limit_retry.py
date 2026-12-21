@@ -129,14 +129,16 @@ class TestEndToEnd:
         ok.raise_for_status.return_value = None
 
         slept = []
-        with patch.object(client.session, "request", side_effect=[limited, ok]), \
-             patch("dexpaprika_sdk.client.time.sleep", side_effect=slept.append):
-            client.get("/networks")
+        # Pin the jitter to each end of whatever range the client asks for.
+        for draw in (min, max):
+            with patch.object(client.session, "request", side_effect=[limited, ok]), \
+                 patch("dexpaprika_sdk.client.random.uniform", side_effect=draw), \
+                 patch("dexpaprika_sdk.client.time.sleep", side_effect=slept.append):
+                client.get("/networks")
 
         assert slept, "nothing slept between the 429 and the retry"
-        # Jitter is +/-10%, so 12s lands in [10.8, 13.2]. The point is that it is
-        # nowhere near the old 0.1s first backoff step.
-        assert 10.0 <= slept[0] <= 14.0, f"waited {slept[0]}s, expected about 12s"
+        # The server's 12s is a floor; jitter may add up to 10%, never subtract.
+        assert slept == pytest.approx([12.0, 13.2]), f"waited {slept}"
 
     def test_a_404_still_fails_immediately(self):
         """Guard against making every 4xx retryable by accident."""

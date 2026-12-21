@@ -281,13 +281,15 @@ class DexPaprikaClient:
                 # at 5s, which is useless against a per-minute rate limit.
                 asked = self._retry_after_seconds(e)
                 if asked is not None:
+                    # The server's figure is a floor: jitter only adds to it.
+                    # Retrying earlier than asked meets the same 429 again.
                     backoff_time = asked
+                    jitter = random.uniform(0, 0.1 * backoff_time)
                 else:
                     backoff_index = min(retries - 1, len(self.backoff_times) - 1)
                     backoff_time = self.backoff_times[backoff_index]
-                
-                # Add some jitter (±10% of the backoff time)
-                jitter = random.uniform(-0.1 * backoff_time, 0.1 * backoff_time)
+                    # ±10% of our own backoff
+                    jitter = random.uniform(-0.1 * backoff_time, 0.1 * backoff_time)
                 sleep_time = backoff_time + jitter
                 
                 # Sleep before retrying
